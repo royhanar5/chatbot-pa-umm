@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+cache/
+index/
+results/
+data/*.pdf
+!data/peraturan_akademik_umm.pdf
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit

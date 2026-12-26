@@ -28,7 +28,7 @@ Salin PDF Peraturan Akademik ke `data\peraturan_akademik_umm.pdf`.
 | 6 | `python -m rag.eval_retrieval --methods m3_norerank,m2_rerank,ref` | ablasi |
 | 7 | `python -m rag.eval_answers --best s3:m3 --bm25 s3:m1` | **Tabel 4** → `results\answers.md` (isi `--best` sesuai hasil langkah 5) |
 | 8 | isi `results\manual_check.xlsx`, lalu `python -m rag.kappa` | kesepakatan penilaian manual vs LLM |
-| 9 | `python -m rag.app` | aplikasi web di http://127.0.0.1:7860 |
+| 9 | `streamlit run streamlit_app.py` | aplikasi web di http://localhost:8501 |
 
 Langkah 5 pertama kali mengunduh model E5 dan BGE-reranker (±3–4 GB, sekali saja).
 Model 3 melakukan reranking secara batch dan menampilkan progress bar; waktu inferensi tetap
@@ -36,6 +36,15 @@ bergantung pada CPU yang tersedia dan jumlah pertanyaan uji.
 Panggilan LLM disimpan di folder `cache\`, jadi menjalankan ulang tidak menghabiskan kuota.
 Bila kuota Gemini harian habis, program berhenti dengan rapi; jalankan perintah yang sama besok,
 atau isi `GROQ_API_KEY` dan set `JUDGE_PROVIDER=groq` agar penilaian memakai Groq.
+
+## Deploy ke Streamlit Community Cloud
+1. Pastikan `data\peraturan_akademik_umm.pdf` dan `gedung.png` sudah ada dan ikut di-push ke branch GitHub.
+2. Buat app di Streamlit Community Cloud dan isi **Main file path** dengan `streamlit_app.py`.
+3. Di **App settings → Secrets**, tambahkan API key, misalnya:
+   ```toml
+   GEMINI_API_KEY = "..."
+   ```
+4. Deploy. PDF wajib tersedia pada path `data\peraturan_akademik_umm.pdf`; jangan masukkan API key ke repository.
 
 ## Memeriksa draf TanyaPA (langkah 4)
 - `kutipan_bukti` harus **persis sama** dengan teks PDF (copy-paste). `kutipan_ok = FALSE` berarti tidak ditemukan persis.
@@ -47,4 +56,5 @@ atau isi `GROQ_API_KEY` dan set `JUDGE_PROVIDER=groq` agar penilaian memakai Gro
 ## Struktur
 `rag/pdfio.py` baca & bersihkan PDF · `rag/chunking.py` s1/s2/s3 · `rag/retrievers.py` BM25, E5, hybrid+rerank ·
 `rag/llm.py` Gemini/Groq + cache · `rag/draft.py` draf TanyaPA · `rag/eval_retrieval.py` Hit@k & MRR ·
-`rag/eval_answers.py` akurasi, faithfulness, sitasi · `rag/kappa.py` · `rag/app.py` Gradio · `tests/` uji otomatis.
+`rag/eval_answers.py` akurasi, faithfulness, sitasi · `rag/kappa.py` · `rag/app.py` UI Streamlit ·
+`streamlit_app.py` entry point deploy · `tests/` uji otomatis.
