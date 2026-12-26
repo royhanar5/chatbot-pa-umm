@@ -231,6 +231,8 @@ def main() -> None:
         if config.LLM_PROVIDER == "groq" and not config.GROQ_API_KEY:
             st.error("Tambahkan `GROQ_API_KEY` di Streamlit Cloud → App settings → Secrets.")
             st.stop()
+        if config.LLM_PROVIDER == "gemini":
+            st.success("Gemini API Key berhasil terbaca.")
 
         with st.spinner("Menyiapkan pencarian dokumen dan model..."):
             rag = load_rag()
