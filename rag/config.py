@@ -52,14 +52,18 @@ def get(name: str, default: str | None = None) -> str | None:
     # Prioritas kedua: Streamlit Secrets
     try:
         import streamlit as st
+        from streamlit.errors import StreamlitSecretNotFoundError
+    except ImportError:
+        st = None
 
-        value = st.secrets.get(name)
+    if st is not None:
+        try:
+            value = st.secrets.get(name)
+        except StreamlitSecretNotFoundError:
+            value = None
 
         if value not in (None, ""):
             return str(value)
-
-    except Exception:
-        pass
 
     # Prioritas ketiga: default
     return default

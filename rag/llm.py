@@ -68,14 +68,20 @@ class LLM:
         if self.provider == "gemini":
             self.key = config.GEMINI_API_KEY
             if not self.key:
-                raise RuntimeError("GEMINI_API_KEY belum diisi di file .env")
+                raise RuntimeError(
+                    "GEMINI_API_KEY belum dikonfigurasi. Isi Streamlit Cloud "
+                    "App settings → Secrets atau variabel environment/.env untuk lokal."
+                )
             self.model = model or config.GEMINI_MODEL or _pick(
                 list_gemini_models(self.key), ["flash-lite", "flash"],
                 ["preview", "tts", "image", "live", "audio", "embedding", "thinking", "exp"])
         elif self.provider == "groq":
             self.key = config.GROQ_API_KEY
             if not self.key:
-                raise RuntimeError("GROQ_API_KEY belum diisi di file .env")
+                raise RuntimeError(
+                    "GROQ_API_KEY belum dikonfigurasi. Isi Streamlit Cloud "
+                    "App settings → Secrets atau variabel environment/.env untuk lokal."
+                )
             self.model = model or config.GROQ_MODEL or _pick(
                 list_groq_models(self.key), ["llama-3.3-70b", "70b", "llama", "qwen", "gpt-oss"],
                 ["whisper", "guard", "tts", "vision", "embed"])

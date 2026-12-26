@@ -40,11 +40,14 @@ atau isi `GROQ_API_KEY` dan set `JUDGE_PROVIDER=groq` agar penilaian memakai Gro
 ## Deploy ke Streamlit Community Cloud
 1. Pastikan `data\peraturan_akademik_umm.pdf` dan `gedung.png` sudah ada dan ikut di-push ke branch GitHub.
 2. Buat app di Streamlit Community Cloud dan isi **Main file path** dengan `streamlit_app.py`.
-3. Di **App settings → Secrets**, tambahkan API key, misalnya:
+3. Di **App settings → Secrets**, tambahkan API key sebagai TOML tingkat teratas
+   (jangan letakkan di dalam section), misalnya:
    ```toml
    GEMINI_API_KEY = "..."
    ```
-4. Deploy. PDF wajib tersedia pada path `data\peraturan_akademik_umm.pdf`; jangan masukkan API key ke repository.
+4. Pastikan **Main file path** adalah `streamlit_app.py`, lalu deploy. Jika Secrets
+   baru saja diubah, simpan lalu reboot app. PDF wajib tersedia pada path
+   `data\peraturan_akademik_umm.pdf`; jangan masukkan API key ke repository.
 
 ## Memeriksa draf TanyaPA (langkah 4)
 - `kutipan_bukti` harus **persis sama** dengan teks PDF (copy-paste). `kutipan_ok = FALSE` berarti tidak ditemukan persis.

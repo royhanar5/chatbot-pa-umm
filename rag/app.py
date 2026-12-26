@@ -226,10 +226,19 @@ def main() -> None:
             st.info("Sertakan `data/peraturan_akademik_umm.pdf` di repository GitHub agar aplikasi dapat dimuat.")
             st.stop()
         if config.LLM_PROVIDER == "gemini" and not config.GEMINI_API_KEY:
-            st.error("Tambahkan `GEMINI_API_KEY` di Streamlit Cloud → App settings → Secrets.")
+            st.error("`GEMINI_API_KEY` tidak terbaca oleh aplikasi.")
+            st.info(
+                "Di Streamlit Cloud → App settings → Secrets, tambahkan "
+                '`GEMINI_API_KEY = "..."` sebagai TOML tingkat teratas. '
+                "Pastikan app memakai `streamlit_app.py`, simpan Secrets, lalu reboot."
+            )
             st.stop()
         if config.LLM_PROVIDER == "groq" and not config.GROQ_API_KEY:
-            st.error("Tambahkan `GROQ_API_KEY` di Streamlit Cloud → App settings → Secrets.")
+            st.error("`GROQ_API_KEY` tidak terbaca oleh aplikasi.")
+            st.info(
+                "Di Streamlit Cloud → App settings → Secrets, tambahkan "
+                '`GROQ_API_KEY = "..."` sebagai TOML tingkat teratas, lalu reboot app.'
+            )
             st.stop()
         if config.LLM_PROVIDER == "gemini":
             st.success("Gemini API Key berhasil terbaca.")
